@@ -283,6 +283,33 @@ function generateDictionary() {
     }
 }
 
+// === Username tab: keep Fetch off until there is something to fetch ===
+let listsBusy = false;
+
+function updateFetchButton() {
+    const inputs = [document.getElementById('vndbUser'), document.getElementById('anilistUser')];
+    const empty = inputs.every(input => !input.value.trim());
+    const invalid = inputs.some(input => input.classList.contains('input-warn'));
+
+    document.getElementById('fetchListsBtn').disabled = listsBusy || empty || invalid;
+
+    let message = '';
+    if (empty) message = 'Enter at least one username or profile link to fetch lists.';
+    else if (invalid) message = 'Fix the field with the warning above to fetch lists.';
+    document.getElementById('fetchHint').textContent = message;
+}
+
+function setListsBusy(busy) {
+    listsBusy = busy;
+    updateFetchButton();
+}
+
+function onUserInput() {
+    validateVndbUser();
+    validateAnilistUser();
+    updateFetchButton();
+}
+
 // === Username tab: Fetch lists ===
 async function fetchLists() {
     const vndbUser = document.getElementById('vndbUser').value.trim();
@@ -312,7 +339,7 @@ async function fetchLists() {
         return;
     }
 
-    fetchBtn.disabled = true;
+    setListsBusy(true);
     fetchBtn.textContent = 'Fetching...';
     status.textContent = 'Fetching user lists...';
     status.className = 'status show loading';
@@ -380,7 +407,7 @@ async function fetchLists() {
         status.textContent = `Error: ${err.message}`;
         status.className = 'status show error';
     } finally {
-        fetchBtn.disabled = false;
+        setListsBusy(false);
         fetchBtn.textContent = 'Fetch Lists & Preview';
     }
 }
@@ -391,7 +418,6 @@ function generateFromUsername() {
     const anilistUser = document.getElementById('anilistUser').value.trim();
     const status = document.getElementById('statusUsername');
     const genBtn = document.getElementById('generateBtn');
-    const fetchBtn = document.getElementById('fetchListsBtn');
     const progressContainer = document.getElementById('progressContainer');
     const progressBar = document.getElementById('progressBar');
 
@@ -406,7 +432,7 @@ function generateFromUsername() {
 
     genBtn.disabled = true;
     genBtn.textContent = 'Generating...';
-    fetchBtn.disabled = true;
+    setListsBusy(true);
     progressContainer.classList.add('show');
     progressBar.style.width = '0%';
     progressBar.textContent = '';
@@ -462,7 +488,7 @@ function generateFromUsername() {
         } finally {
             genBtn.disabled = false;
             genBtn.textContent = 'Generate Dictionary';
-            fetchBtn.disabled = false;
+            setListsBusy(false);
         }
     });
 
@@ -477,7 +503,7 @@ function generateFromUsername() {
         eventSource.close();
         genBtn.disabled = false;
         genBtn.textContent = 'Generate Dictionary';
-        fetchBtn.disabled = false;
+        setListsBusy(false);
         progressContainer.classList.remove('show');
     });
 
@@ -488,7 +514,7 @@ function generateFromUsername() {
             status.className = 'status show error';
             genBtn.disabled = false;
             genBtn.textContent = 'Generate Dictionary';
-            fetchBtn.disabled = false;
+            setListsBusy(false);
             progressContainer.classList.remove('show');
         }
     };
@@ -743,3 +769,6 @@ document.addEventListener('DOMContentLoaded', () => {
     addManualEntry();
     updateShelfSummary();
 });
+
+// Browsers can put earlier text back into the fields after a reload or "Back".
+window.addEventListener('pageshow', onUserInput);
