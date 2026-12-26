@@ -1,9 +1,9 @@
 let lastIndexUrl = '';
 let manualEntryCounter = 0;
 
-const VNDB_VN_URL_RE = /vndb\.org\/v\d+/i;
+const VNDB_VN_URL_RE = /^(?:https?:\/\/)?(?:www\.)?vndb\.org\/v\d+/i;
 const VNDB_VN_ID_RE = /^v\d+$/i;
-const ANILIST_MEDIA_URL_RE = /anilist\.co\/(anime|manga)\/\d+/i;
+const ANILIST_MEDIA_URL_RE = /^(?:https?:\/\/)?(?:www\.)?anilist\.co\/(anime|manga)\/\d+/i;
 const DEFAULT_VNDB_STATUSES = ['playing'];
 const DEFAULT_ANILIST_STATUSES = ['current'];
 const STATUS_LABELS = {
@@ -758,12 +758,12 @@ function validateManualId(input) {
         return true;
     }
 
-    if (/vndb\.org\/u\d+/i.test(val) || /^u\d+$/i.test(val)) {
+    if (/^(?:https?:\/\/)?(?:www\.)?vndb\.org\/u\d+/i.test(val) || /^u\d+$/i.test(val)) {
         setHint(hint, input, 'This looks like a VNDB user ID. Use the <a onclick="switchToUsernameTab()">Username tab</a> for user-based generation.', 'warn');
         return false;
     }
 
-    if (/anilist\.co\/user\//i.test(val)) {
+    if (/^(?:https?:\/\/)?(?:www\.)?anilist\.co\/user\//i.test(val)) {
         setHint(hint, input, 'This looks like a user profile URL. Use the <a onclick="switchToUsernameTab()">Username tab</a> for user-based generation.', 'warn');
         return false;
     }
@@ -782,7 +782,7 @@ function validateManualId(input) {
             sourceSelect.value = 'anilist';
             onEntrySourceChange(sourceSelect);
         }
-        const match = val.match(/anilist\.co\/(anime|manga)\/\d+/i);
+        const match = val.match(ANILIST_MEDIA_URL_RE);
         const mediaTypeSelect = row.querySelector('[data-field="media_type"]');
         if (match && mediaTypeSelect) {
             mediaTypeSelect.value = match[1].toUpperCase() === 'ANIME' ? 'ANIME' : 'MANGA';
