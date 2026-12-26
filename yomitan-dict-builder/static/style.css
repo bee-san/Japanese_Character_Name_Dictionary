@@ -123,6 +123,7 @@ button {
 button:hover { transform: translateY(-2px); }
 button:disabled { background: #f3e6ec; color: #6f6269; cursor: not-allowed; transform: none; }
 .fetch-hint {
+    display: block;
     min-height: 1.4em;
     margin-top: 8px;
     color: var(--muted-text);
@@ -720,8 +721,6 @@ button:disabled { background: #f3e6ec; color: #6f6269; cursor: not-allowed; tran
     padding-right: 28px;
 }
 
-.toggle-btn.spoiler-toggle { right: 6px; top: 6px; }
-
 /* Traits list */
 .yomitan-traits-list {
     list-style: disc;
@@ -843,5 +842,6 @@ input.input-error { border-color: #dc3545; }
         border: 11px solid transparent;
         background-clip: padding-box;
     }
-    .toggle-btn.spoiler-toggle { right: -5px; top: -5px; }
+    /* !important: this one has its position in a style attribute */
+    .yomitan-spoiler-block .toggle-btn { right: -5px !important; top: -5px !important; }
 }

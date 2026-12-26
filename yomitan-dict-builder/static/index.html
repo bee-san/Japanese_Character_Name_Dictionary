@@ -130,7 +130,7 @@
                     </div>
 
                     <button id="fetchListsBtn" onclick="fetchLists()" aria-describedby="fetchHint" disabled>Fetch Lists & Preview</button>
-                    <p class="fetch-hint" id="fetchHint" role="status">Enter at least one username or profile link to fetch lists.</p>
+                    <output class="fetch-hint" id="fetchHint">Enter at least one username or profile link to fetch lists.</output>
 
                     <div class="media-preview" id="mediaPreview">
                         <div class="media-preview-header" id="mediaPreviewHeader">Selected Titles (0)</div>
@@ -209,7 +209,7 @@
                                     <div id="spoiler-wrapper">
                                         <div id="preview-spoilers" class="toggle-section" style="padding-right: 0;">
                                             <div class="yomitan-spoiler-block">
-                                                <span class="toggle-btn spoiler-toggle" onclick="event.stopPropagation(); toggleSetting('spoilers')" title="Click to disable (hide spoilers)">&#10060;</span>
+                                                <span class="toggle-btn" onclick="event.stopPropagation(); toggleSetting('spoilers')" title="Click to disable (hide spoilers)" style="right: 6px; top: 6px;">&#10060;</span>
                                                 [spoiler]Ririko really likes Anki. Disable this to hide spoilers from the dictionary.[/spoiler]
                                             </div>
                                         </div>
