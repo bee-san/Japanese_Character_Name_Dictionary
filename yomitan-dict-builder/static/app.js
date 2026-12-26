@@ -612,9 +612,9 @@ function statusLabel(status) {
 // === Input Validation ===
 
 // Patterns for detecting media URLs/IDs pasted into the wrong field
-const VNDB_VN_URL_RE = /vndb\.org\/v\d+/i;
+const VNDB_VN_URL_RE = /^(?:https?:\/\/)?(?:www\.)?vndb\.org\/v\d+/i;
 const VNDB_VN_ID_RE = /^v\d+$/i;
-const ANILIST_MEDIA_URL_RE = /anilist\.co\/(anime|manga)\/\d+/i;
+const ANILIST_MEDIA_URL_RE = /^(?:https?:\/\/)?(?:www\.)?anilist\.co\/(anime|manga)\/\d+/i;
 
 function setHint(el, input, message, level) {
     el.innerHTML = message;
@@ -702,11 +702,11 @@ function validateManualId(input) {
     if (!val) { clearHint(hint, input); return true; }
 
     // Always reject username-style URLs regardless of source
-    if (/vndb\.org\/u\d+/i.test(val) || /^u\d+$/i.test(val)) {
+    if (/^(?:https?:\/\/)?(?:www\.)?vndb\.org\/u\d+/i.test(val) || /^u\d+$/i.test(val)) {
         setHint(hint, input, 'This looks like a VNDB user ID. Use the <a onclick="switchToUsernameTab()">Username tab</a> for user-based generation.', 'warn');
         return false;
     }
-    if (/anilist\.co\/user\//i.test(val)) {
+    if (/^(?:https?:\/\/)?(?:www\.)?anilist\.co\/user\//i.test(val)) {
         setHint(hint, input, 'This looks like a user profile URL. Use the <a onclick="switchToUsernameTab()">Username tab</a> for user-based generation.', 'warn');
         return false;
     }
@@ -727,7 +727,7 @@ function validateManualId(input) {
             sourceSelect.value = 'anilist';
             onEntrySourceChange(sourceSelect);
         }
-        const match = val.match(/anilist\.co\/(anime|manga)\/\d+/i);
+        const match = val.match(ANILIST_MEDIA_URL_RE);
         if (match) {
             const mediaTypeSelect = row.querySelector('[data-field="media_type"]');
             if (mediaTypeSelect) {
