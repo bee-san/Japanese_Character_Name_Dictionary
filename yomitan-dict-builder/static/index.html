@@ -69,17 +69,17 @@
                 <div class="tab-content active" id="tab-username">
                     <div class="form-group inline">
                         <div>
-                            <label for="vndbUser">VNDB ID <span class="label-hint">(optional)</span></label>
-                            <input type="text" id="vndbUser" placeholder="e.g., https://vndb.org/u306797" oninput="validateVndbUser()">
+                            <label for="vndbUser">VNDB username or profile link <span class="label-hint label-note">Enter at least one</span></label>
+                            <input type="text" id="vndbUser" placeholder="e.g., https://vndb.org/u306797" oninput="onUserInput()">
                             <div class="input-hint" id="vndbUserHint"></div>
                         </div>
                         <div>
-                            <label for="anilistUser">AniList ID <span class="label-hint">(optional)</span></label>
-                            <input type="text" id="anilistUser" placeholder="e.g., https://anilist.co/user/Josh" oninput="validateAnilistUser()">
+                            <label for="anilistUser">AniList username or profile link <span class="label-hint label-note">Enter at least one</span></label>
+                            <input type="text" id="anilistUser" placeholder="e.g., https://anilist.co/user/Josh" oninput="onUserInput()">
                             <div class="input-hint" id="anilistUserHint"></div>
                         </div>
                     </div>
-                    <p style="text-align: center; color: #f78fb3; font-size: 0.85em; margin-top: -12px; margin-bottom: 12px;">You can do both at the same time!</p>
+                    <p style="text-align: center; color: var(--accent-text); font-size: 0.85em; margin-top: -12px; margin-bottom: 12px;">You can do both at the same time!</p>
 
                     <div class="shelf-control">
                         <button type="button" class="shelf-summary" id="shelfToggle" aria-expanded="false" aria-controls="shelfOptions" onclick="toggleShelfOptions()">
@@ -129,7 +129,8 @@
                         </div>
                     </div>
 
-                    <button id="fetchListsBtn" onclick="fetchLists()">Fetch Lists & Preview</button>
+                    <button id="fetchListsBtn" onclick="fetchLists()" aria-describedby="fetchHint" disabled>Fetch Lists & Preview</button>
+                    <output class="fetch-hint" id="fetchHint">Enter at least one username or profile link to fetch lists.</output>
 
                     <div class="media-preview" id="mediaPreview">
                         <div class="media-preview-header" id="mediaPreviewHeader">Selected Titles (0)</div>
@@ -147,7 +148,7 @@
 
                 <!-- Fake Yomitan dictionary preview -->
                 <div style="border-top: 2px solid #f0f0f0; margin-top: 28px; padding-top: 20px;">
-                <p style="text-align: left; color: #999; font-size: 0.9em; margin-bottom: 8px;">This is what the dictionary will look like</p>
+                <p style="text-align: left; color: var(--muted-text); font-size: 0.9em; margin-bottom: 8px;">This is what the dictionary will look like</p>
                 <div class="yomitan-preview-section">
                     <div class="yomitan-card">
                     <!-- Simulated Yomitan header (term + tags) -->
@@ -202,7 +203,7 @@
                                 <div class="yomitan-details-content">
                                     <p><strong>SNS Manager of <em>Lemonade Factory</em></strong></p>
                                     <p>The protagonist's childhood friend. Always hangs out with 須々木 心一.</p>
-                                    <p style="font-size: 0.85em; color: #999;">[Translated from official website]</p>
+                                    <p style="font-size: 0.85em; color: var(--muted-text);">[Translated from official website]</p>
 
                                     <!-- Spoiler block [nested toggle] -->
                                     <div id="spoiler-wrapper">
@@ -297,7 +298,7 @@
                     <strong>Subminer</strong> also now supports the dict
                 </li>
             </ul>
-            <p style="font-size: 0.85em; color: #999;">
+            <p style="font-size: 0.85em; color: var(--muted-text);">
                 Want to integrate this into your app? Tell your AI Agent to
                 <a href="https://github.com/bee-san/Japanese_Character_Name_Dictionary/blob/main/docs/agents_read_me.md" target="_blank" rel="noopener">read this</a>
                 and it will add it.
@@ -320,13 +321,13 @@
                 If you find it useful, consider sponsoring to support development.
                 It costs <b>$14.74</b> on average per month to run this. Please sponsor or donate to me if you find this useful.
             </p>
-            <p style="margin-bottom: 12px; font-size: 0.85em; color: #999;">
+            <p style="margin-bottom: 12px; font-size: 0.85em; color: var(--muted-text);">
                 Anilist and VNDB rate limit this IP very hard so it is prone to breaking. Please deploy this or implement it into your own apps.
             </p>
             <p style="margin-bottom: 12px; font-size: 0.85em;">
                 Special thanks to <a href="https://github.com/v2lmmj04" target="_blank" rel="noopener">@v2lmmj04</a>
             </p>
-            <p style="margin-bottom: 12px; font-size: 0.85em; color: #999;">
+            <p style="margin-bottom: 12px; font-size: 0.85em; color: var(--muted-text);">
                 Data from
                 <a href="https://jiten.moe/" target="_blank" rel="noopener">jiten.moe</a>
                 licensed under
@@ -349,7 +350,7 @@
         </div>
     </div>
 
-    <div style="text-align: center; color: #ccc; font-size: 0.8em; margin-top: 8px;" id="buildInfo"></div>
+    <div style="text-align: center; color: #444; font-size: 0.8em; margin-top: 8px;" id="buildInfo"></div>
 
     <script src="/static/anilist-media-autocomplete.js"></script>
     <script src="/static/app.js"></script>
